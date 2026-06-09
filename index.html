@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>AllPaint Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ALLPAINT SOLUTIONS</p>
+        <h1>AllPaint Pro</h1>
+      </div>
+      <div class="logoMark">APS</div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="screen active">
+        <div class="hero card">
+          <p>Estimador profesional</p>
+          <h2>Presupuesta desde tu iPhone con imagen premium.</h2>
+          <button class="primary" onclick="go('client')">+ Nuevo presupuesto</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat card"><span id="statQuotes">0</span><small>Cotizaciones</small></div>
+          <div class="stat card"><span id="statSold">$0</span><small>Total estimado</small></div>
+        </div>
+
+        <div class="card">
+          <h3>Última cotización</h3>
+          <p id="lastQuote" class="muted">Todavía no generaste una cotización.</p>
+        </div>
+      </section>
+
+      <section id="client" class="screen">
+        <div class="screenTitle">
+          <button class="ghost" onclick="go('dashboard')">←</button>
+          <h2>Cliente</h2>
+        </div>
+
+        <div class="card form">
+          <label>Nombre del cliente</label>
+          <input id="clientName" placeholder="Ej: John Smith">
+
+          <label>Teléfono</label>
+          <input id="clientPhone" placeholder="Ej: 832-000-0000" inputmode="tel">
+
+          <label>Email</label>
+          <input id="clientEmail" placeholder="cliente@email.com" inputmode="email">
+
+          <label>Dirección</label>
+          <input id="clientAddress" placeholder="Dirección del proyecto">
+
+          <label>ZIP Code</label>
+          <input id="zip" placeholder="Ej: 77346" inputmode="numeric">
+
+          <button class="primary" onclick="go('scope')">Siguiente</button>
+        </div>
+      </section>
+
+      <section id="scope" class="screen">
+        <div class="screenTitle">
+          <button class="ghost" onclick="go('client')">←</button>
+          <h2>Tipo de trabajo</h2>
+        </div>
+
+        <div class="card">
+          <div class="checks">
+            <label><input type="checkbox" class="scope" value="Interior"> Interior</label>
+            <label><input type="checkbox" class="scope" value="Exterior"> Exterior</label>
+            <label><input type="checkbox" class="scope" value="Gabinetes"> Gabinetes</label>
+            <label><input type="checkbox" class="scope" value="Puertas"> Puertas</label>
+            <label><input type="checkbox" class="scope" value="Closets"> Closets</label>
+            <label><input type="checkbox" class="scope" value="Ventanas/Trim"> Ventanas / Trim</label>
+            <label><input type="checkbox" class="scope" value="Drywall"> Drywall</label>
+            <label><input type="checkbox" class="scope" value="Pressure washing"> Pressure Washing</label>
+            <label><input type="checkbox" class="scope" value="Fence/Deck"> Fence / Deck</label>
+            <label><input type="checkbox" class="scope" value="Epoxy garage floor"> Epoxy Garage Floor</label>
+          </div>
+          <button class="primary" onclick="go('measure')">Siguiente</button>
+        </div>
+      </section>
+
+      <section id="measure" class="screen">
+        <div class="screenTitle">
+          <button class="ghost" onclick="go('scope')">←</button>
+          <h2>Medidas</h2>
+        </div>
+
+        <div class="card form">
+          <h3>Interior / Exterior por ft²</h3>
+          <div class="grid">
+            <div><label>Paredes / siding ft²</label><input class="calc" id="walls" type="number" value="0"></div>
+            <div><label>Techos / soffit ft²</label><input class="calc" id="ceilings" type="number" value="0"></div>
+            <div><label>Baseboards ft</label><input class="calc" id="baseboards" type="number" value="0"></div>
+            <div><label>Crown / fascia ft</label><input class="calc" id="crown" type="number" value="0"></div>
+          </div>
+        </div>
+
+        <div class="card form">
+          <h3>Items</h3>
+          <div class="grid">
+            <div><label>Puertas</label><input class="calc" id="doors" type="number" value="0"></div>
+            <div><label>Ventanas</label><input class="calc" id="windows" type="number" value="0"></div>
+            <div><label>Closets</label><input class="calc" id="closets" type="number" value="0"></div>
+            <div><label>Drywall patches</label><input class="calc" id="drywall" type="number" value="0"></div>
+            <div><label>Cabinet doors</label><input class="calc" id="cabDoors" type="number" value="0"></div>
+            <div><label>Cabinet drawers</label><input class="calc" id="cabDrawers" type="number" value="0"></div>
+            <div><label>Fence / deck ft²</label><input class="calc" id="fenceDeck" type="number" value="0"></div>
+            <div><label>Epoxy garage ft²</label><input class="calc" id="epoxy" type="number" value="0"></div>
+          </div>
+          <button class="primary" onclick="go('pricing')">Siguiente</button>
+        </div>
+      </section>
+
+      <section id="pricing" class="screen">
+        <div class="screenTitle">
+          <button class="ghost" onclick="go('measure')">←</button>
+          <h2>Precio</h2>
+        </div>
+
+        <div class="card form">
+          <label>Nivel de acabado</label>
+          <select class="calc" id="finish">
+            <option value="1">Standard</option>
+            <option value="1.18">Premium</option>
+            <option value="1.35">Luxury / High Detail</option>
+          </select>
+
+          <label>Dificultad</label>
+          <select class="calc" id="difficulty">
+            <option value="1">Normal</option>
+            <option value="1.10">Casa ocupada / muebles</option>
+            <option value="1.18">Mucho masking / preparación</option>
+            <option value="1.25">Escaleras / techos altos</option>
+            <option value="1.30">Exterior con preparación fuerte</option>
+          </select>
+
+          <label>Colores</label>
+          <select class="calc" id="colors">
+            <option value="1">1 color</option>
+            <option value="1.05">2 colores</option>
+            <option value="1.10">3 colores</option>
+            <option value="1.15">4+ colores</option>
+          </select>
+        </div>
+
+        <div class="card form">
+          <h3>Tarifas editables</h3>
+          <div class="grid">
+            <div><label>Paredes/siding $/ft²</label><input class="calc" id="rateWalls" type="number" step="0.01" value="2.10"></div>
+            <div><label>Techos/soffit $/ft²</label><input class="calc" id="rateCeilings" type="number" step="0.01" value="1.65"></div>
+            <div><label>Baseboards $/ft</label><input class="calc" id="rateBase" type="number" step="0.01" value="1.75"></div>
+            <div><label>Crown/fascia $/ft</label><input class="calc" id="rateCrown" type="number" step="0.01" value="2.25"></div>
+            <div><label>Puerta $</label><input class="calc" id="rateDoor" type="number" value="115"></div>
+            <div><label>Ventana $</label><input class="calc" id="rateWindow" type="number" value="45"></div>
+            <div><label>Closet $</label><input class="calc" id="rateCloset" type="number" value="125"></div>
+            <div><label>Drywall patch $</label><input class="calc" id="rateDrywall" type="number" value="85"></div>
+            <div><label>Cabinet door $</label><input class="calc" id="rateCabDoor" type="number" value="95"></div>
+            <div><label>Cabinet drawer $</label><input class="calc" id="rateCabDrawer" type="number" value="65"></div>
+            <div><label>Fence/deck $/ft²</label><input class="calc" id="rateFenceDeck" type="number" step="0.01" value="1.85"></div>
+            <div><label>Epoxy $/ft²</label><input class="calc" id="rateEpoxy" type="number" step="0.01" value="5.75"></div>
+          </div>
+        </div>
+
+        <div class="card result">
+          <p class="muted">Precio recomendado</p>
+          <div class="total" id="total">$0</div>
+          <div class="line"><span>Subtotal base</span><strong id="subtotal">$0</strong></div>
+          <div class="line"><span>Ajustes</span><strong id="adjustments">$0</strong></div>
+          <div class="line"><span>Depósito 35%</span><strong id="deposit">$0</strong></div>
+          <div class="line"><span>Balance</span><strong id="balance">$0</strong></div>
+
+          <button class="primary" onclick="generateQuote()">Generar cotización</button>
+          <button class="secondary" onclick="saveQuote()">Guardar en historial</button>
+        </div>
+      </section>
+
+      <section id="quoteScreen" class="screen">
+        <div class="screenTitle">
+          <button class="ghost" onclick="go('pricing')">←</button>
+          <h2>Cotización</h2>
+        </div>
+
+        <div class="card">
+          <pre id="quoteText" class="quoteText"></pre>
+          <button class="primary" onclick="copyQuote()">Copiar cotización</button>
+          <button class="secondary" onclick="window.print()">Guardar como PDF</button>
+          <button class="secondary" onclick="go('dashboard')">Volver al inicio</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
